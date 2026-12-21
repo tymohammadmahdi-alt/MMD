@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>MMD AI | دستیار هوشمند</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090b14;--panel:#101421;--panel2:#151b2b;--line:#252d42;--text:#f4f6ff;--muted:#929bb2;--purple:#8b7cff;--cyan:#5de1d0;--shadow:0 20px 70px #0008}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#292052 0,transparent 36%),radial-gradient(ellipse at 0% 100%,#102b36 0,transparent 30%),var(--bg);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif;min-height:100vh}
+button,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh;max-width:1600px;margin:auto;padding:16px;gap:16px}
+.sidebar,.main{border:1px solid var(--line);background:#0e1220dd;backdrop-filter:blur(18px);border-radius:24px;box-shadow:var(--shadow)}
+.sidebar{padding:20px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:12px;padding:4px 2px 18px;border-bottom:1px solid var(--line)}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#9b8cff,#4fd8cb);display:grid;place-items:center;box-shadow:0 8px 30px #7767ff55}.logo svg{width:29px}
+.brand h1{font-size:20px;margin:0;font-weight:800;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.newchat{border:0;border-radius:14px;padding:13px 15px;background:linear-gradient(100deg,#7566ef,#4b9fbb);font-weight:700;box-shadow:0 8px 25px #6457db35}
+.section-label{font-size:11px;color:#7e89a3;margin:0 8px 8px}.history{display:grid;gap:6px}.history button{border:1px solid transparent;background:transparent;text-align:right;padding:10px 12px;border-radius:11px;color:#b9c1d5;font-size:13px}.history button:hover,.history button.active{background:#1a2032;border-color:#29324a;color:white}
+.side-bottom{margin-top:auto;color:#7f8aa4;font-size:11px;line-height:2}.status{display:flex;align-items:center;gap:8px;color:#a8b2c9}.dot{width:7px;height:7px;background:#55d6b7;border-radius:50%;box-shadow:0 0 12px #55d6b7}
+.main{min-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden;position:relative}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px}.top-title{font-weight:700}.top-title span{color:var(--muted);font-size:12px;font-weight:400;margin-right:8px}.top-actions{display:flex;gap:9px}.pill{border:1px solid var(--line);background:#151b2a;padding:8px 12px;border-radius:12px;color:#bfc7da;font-size:12px}
+.content{width:min(850px,calc(100% - 40px));margin:0 auto;flex:1;display:flex;flex-direction:column;padding:36px 0 18px}.welcome{text-align:center;margin:auto auto 25px}.orb{width:76px;height:76px;margin:0 auto 17px;border-radius:26px;background:linear-gradient(145deg,#a08dff,#4ed8ce);display:grid;place-items:center;box-shadow:0 0 55px #8272ff40}.orb svg{width:43px}.welcome h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px}.welcome p{color:var(--muted);margin:0;font-size:14px}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0 26px}.suggestion{background:#131a2a;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:right;transition:.2s}.suggestion:hover{transform:translateY(-2px);border-color:#7167d5;background:#191f34}.suggestion b{display:block;font-size:13px;margin-bottom:4px}.suggestion span{color:var(--muted);font-size:11px}
+.messages{display:flex;flex-direction:column;gap:18px;padding:8px 0 22px}.message{display:flex;gap:10px;align-items:flex-start;max-width:90%}.message.user{align-self:flex-start;flex-direction:row-reverse}.avatar{width:32px;height:32px;flex:none;border-radius:11px;background:#252344;display:grid;place-items:center;color:#b7aaff;font-size:12px;font-weight:800}.user .avatar{background:#17413f;color:#72e5d5}.bubble{padding:12px 15px;border-radius:16px;background:#151b2b;border:1px solid #252d42;font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#252344;border-color:#39345f}
+.composer-wrap{position:sticky;bottom:0;padding:10px 0 0;background:linear-gradient(transparent,#0e1220 18%)}.composer{border:1px solid #343d56;background:#151b2b;border-radius:20px;padding:12px;box-shadow:0 12px 45px #0006}.composer textarea{width:100%;resize:none;min-height:54px;max-height:180px;background:transparent;border:0;outline:0;color:white;padding:6px 8px;font-size:14px;line-height:1.8}.composer textarea::placeholder{color:#7f8aa4}.composer-foot{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 0}.tools{display:flex;gap:8px}.tool{border:1px solid var(--line);background:#1b2234;color:#aeb8ce;padding:7px 11px;border-radius:10px;font-size:11px}.send{border:0;background:linear-gradient(110deg,#8978ff,#51cdbc);color:#071015;font-weight:800;border-radius:11px;padding:9px 18px}.hint{text-align:center;color:#707c95;font-size:10px;margin:10px 0 0}
+.image-preview{max-width:100%;border-radius:14px;margin-top:10px;border:1px solid var(--line)}
+.modal-back{position:fixed;inset:0;background:#03050bc9;display:none;place-items:center;padding:20px;z-index:5}.modal{width:min(480px,100%);background:#121829;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px;line-height:1.9}.modal input{width:100%;padding:12px;background:#090e1b;border:1px solid var(--line);border-radius:11px;color:white;direction:ltr;margin:8px 0 14px}.modal-actions{display:flex;gap:9px;justify-content:flex-end}.modal-actions button{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#20283b}.modal-actions .primary{background:#8172f4;border:0;color:white}
+@media(max-width:800px){.app{display:block;padding:8px}.sidebar{display:none}.main{min-height:calc(100dvh - 16px);border-radius:18px}.topbar{height:60px;padding:0 15px}.content{width:calc(100% - 26px);padding-top:25px}.suggestions{grid-template-columns:1fr}.welcome{margin-top:20px}.top-title span{display:none}}
+
+.auth-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 75% 5%,#30265f 0,transparent 38%),radial-gradient(ellipse at 5% 95%,#103a42 0,transparent 34%),#080a12}
+.auth-card{width:min(440px,100%);border:1px solid #293149;background:#101626ed;backdrop-filter:blur(20px);border-radius:26px;padding:30px;box-shadow:0 25px 100px #0009}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px}.auth-brand .logo{width:54px;height:54px}.auth-brand strong{font-size:23px;letter-spacing:1.5px}.auth-brand small{display:block;color:#929bb2;font-size:11px;letter-spacing:0}
+.auth-card h2{text-align:center;margin:0 0 7px;font-size:23px}.auth-sub{text-align:center;color:#929bb2;font-size:13px;margin:0 0 24px;line-height:1.8}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#090e1b;border:1px solid #252d42;border-radius:13px;margin-bottom:20px}.auth-tabs button{border:0;background:transparent;color:#929bb2;padding:10px;border-radius:9px}.auth-tabs button.active{background:#242343;color:#fff}
+.auth-field{display:block;margin:13px 0}.auth-field span{display:block;font-size:12px;color:#c5cce0;margin-bottom:7px}.auth-field input{width:100%;padding:13px 14px;background:#090e1b;border:1px solid #2a334a;border-radius:12px;color:#fff;outline:none;font:inherit;direction:ltr;text-align:left}.auth-field input:focus{border-color:#8879ff;box-shadow:0 0 0 3px #8879ff20}
+.auth-submit{width:100%;border:0;border-radius:13px;padding:13px;margin-top:8px;background:linear-gradient(110deg,#8978ff,#51cdbc);font:inherit;font-weight:800;color:#071015}
+.auth-error{color:#ff9eae;font-size:12px;min-height:20px;text-align:center;margin:9px 0 0}.auth-note{font-size:10px;color:#77839e;text-align:center;line-height:1.9;margin:17px 0 0}
+.account-chip{display:flex;align-items:center;gap:8px}.account-chip span{font-size:11px;color:#b8c2d8;max-width:145px;overflow:hidden;text-overflow:ellipsis;direction:ltr}.account-chip button{border:1px solid var(--line);background:#151b2a;padding:7px 10px;border-radius:10px;color:#aeb8ce;font-size:11px}
+@media(max-width:500px){.auth-card{padding:23px 19px}.auth-brand strong{font-size:20px}}
+
+</style>
+</head>
+<body>
+
+<div class="auth-screen" id="authScreen">
+ <div class="auth-card">
+  <div class="auth-brand">
+   <div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 23.8 15l11.7 5-11.7 4.2L20 36.5l-4.1-12.3L4 20l11.9-5L20 3.5Z" fill="#101426"/><circle cx="29.5" cy="8.5" r="3" fill="#fff"/></svg></div>
+   <div><strong>MMD AI</strong><small>یک فضای هوشمند برای ایده‌های تو</small></div>
+  </div>
+  <h2 id="authHeading">به MMD AI خوش آمدی</h2>
+  <p class="auth-sub" id="authSubtitle">برای شروع، وارد حساب خودت شو یا یک حساب جدید بساز.</p>
+  <div class="auth-tabs"><button id="loginTab" class="active" type="button">ورود</button><button id="signupTab" type="button">ثبت‌نام</button></div>
+  <form id="authForm">
+   <label class="auth-field"><span>ایمیل</span><input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" required></label>
+   <label class="auth-field"><span>رمز عبور</span><input id="authPassword" type="password" placeholder="حداقل ۸ کاراکتر" minlength="8" autocomplete="current-password" required></label>
+   <button class="auth-submit" id="authSubmit" type="submit">ورود به حساب</button>
+   <div class="auth-error" id="authError" aria-live="polite"></div>
+  </form>
+  <p class="auth-note">نسخه آزمایشی رابط ورود است. برای حساب واقعی، تأیید ایمیل و محافظت از رمز عبور، باید سرویس احراز هویت امن به سرور متصل شود. این نسخه اطلاعات ورود را به‌عنوان احراز هویت واقعی ذخیره نمی‌کند.</p>
+ </div>
+</div>
+
+<div class="app" id="mainApp" style="display:none">
+<aside class="sidebar">
+ <div class="brand"><div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 23.8 15l11.7 5-11.7 4.2L20 36.5l-4.1-12.3L4 20l11.9-5L20 3.5Z" fill="#101426"/><circle cx="29.5" cy="8.5" r="3" fill="#fff"/></svg></div><div><h1>MMD <small>دستیار هوشمند شخصی تو</small></h1></div></div>
+ <button class="newchat" id="newChat">＋ گفت‌وگوی جدید</button>
+ <div><p class="section-label">فضای گفتگو</p><div class="history"><button class="active">✦ گفت‌وگوی تازه</button><button>◷ تاریخچه گفتگوها</button><button>▧ ساخت تصویر</button></div></div>
+ <div class="side-bottom"><div class="status"><i class="dot"></i> آماده برای اتصال</div>MMD؛ یک دستیار هوشمند با طراحی اختصاصی.<br>برای پاسخ واقعی، سرویس هوش مصنوعی باید متصل شود.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="top-title">MMD <span>دستیار هوشمند</span></div><div class="top-actions"><button class="pill" id="apiBtn">اتصال هوش مصنوعی</button><button class="pill" id="aboutBtn">درباره MMD</button><div class="account-chip"><span id="signedEmail"></span><button id="logoutBtn">خروج</button></div></div></header>
+ <section class="content">
+  <div class="welcome" id="welcome">
+   <div class="orb"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 23.8 15l11.7 5-11.7 4.2L20 36.5l-4.1-12.3L4 20l11.9-5L20 3.5Z" fill="#101426"/><circle cx="29.5" cy="8.5" r="3" fill="#fff"/></svg></div>
+   <h2>سلام، من MMD هستم ✦</h2><p>ایده‌هات رو بگو؛ با هم بهشون شکل می‌دیم.</p>
+   <div class="suggestions">
+    <button class="suggestion" data-prompt="یک موضوع جالب و جدید بهم یاد بده"><b>✧ یادگیری و کشف</b><span>یک موضوع جالب و جدید بهم یاد بده</span></button>
+    <button class="suggestion" data-prompt="برای من یک داستان خلاقانه بنویس"><b>✎ نوشتن خلاقانه</b><span>داستان، متن یا ایده‌پردازی</span></button>
+    <button class="suggestion" data-prompt="برای ساخت یک پروژه برنامه‌نویسی کمکم کن"><b>⌘ برنامه‌نویسی</b><span>در کدنویسی و حل مسئله کمکم کن</span></button>
+    <button class="suggestion" data-prompt="می‌خواهم برای یک تصویر ایده‌پردازی کنم"><b>▧ ایده تصویر</b><span>ایده‌ات را برای ساخت تصویر آماده کن</span></button>
+   </div>
+  </div>
+  <div class="messages" id="messages" aria-live="polite"></div>
+  <div class="composer-wrap"><div class="composer">
+   <textarea id="prompt" rows="1" placeholder="هر چیزی می‌خوای از MMD بپرس..."></textarea>
+   <div class="composer-foot"><div class="tools"><button class="tool" id="imageBtn">▧ ساخت تصویر</button><button class="tool" id="attachBtn" title="در نسخه بعدی فعال می‌شود">＋ ابزارها</button></div><button class="send" id="sendBtn">ارسال ↑</button></div>
+  </div><div class="hint">MMD ممکن است اشتباه کند؛ اطلاعات مهم را بررسی کن.</div></div>
+ </section>
+</main>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><h3 id="modalTitle">اتصال هوش مصنوعی</h3><p id="modalText">برای پاسخ‌گویی واقعی باید یک سرور امن داشته باشی که درخواست‌ها را به سرویس هوش مصنوعی بفرستد. کلید API را داخل این فایل HTML قرار نده؛ بازدیدکنندگان می‌توانند آن را ببینند.</p><input id="endpoint" placeholder="https://your-server.example/api/chat"><div class="modal-actions"><button id="closeModal">بستن</button><button class="primary" id="saveEndpoint">ذخیره آدرس سرور</button></div></div></div>
+<script>
+
+// Sign-in/sign-up screen: demo-only gate. Real authentication must be implemented server-side.
+let authMode='login';
+const authScreen=document.getElementById('authScreen');
+const mainApp=document.getElementById('mainApp');
+function setAuthMode(mode){
+ authMode=mode;
+ document.getElementById('loginTab').classList.toggle('active',mode==='login');
+ document.getElementById('signupTab').classList.toggle('active',mode==='signup');
+ document.getElementById('authHeading').textContent=mode==='signup'?'ساخت حساب MMD AI':'به MMD AI خوش آمدی';
+ document.getElementById('authSubtitle').textContent=mode==='signup'?'ایمیلت را وارد کن تا حساب آزمایشی‌ات را بسازی.':'برای ادامه، اطلاعات حسابت را وارد کن.';
+ document.getElementById('authSubmit').textContent=mode==='signup'?'ساخت حساب':'ورود به حساب';
+ document.getElementById('authPassword').setAttribute('autocomplete',mode==='signup'?'new-password':'current-password');
+ document.getElementById('authError').textContent='';
+}
+function showChat(email){
+ authScreen.style.display='none';mainApp.style.display='grid';
+ document.getElementById('signedEmail').textContent=email;
+}
+document.getElementById('loginTab').onclick=()=>setAuthMode('login');
+document.getElementById('signupTab').onclick=()=>setAuthMode('signup');
+document.getElementById('authForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const email=document.getElementById('authEmail').value.trim().toLowerCase();
+ const password=document.getElementById('authPassword').value;
+ const error=document.getElementById('authError');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='یک ایمیل معتبر وارد کن.';return}
+ if(password.length<8){error.textContent='رمز عبور باید حداقل ۸ کاراکتر باشد.';return}
+ // No password is stored. This only previews the user flow and is not secure authentication.
+ if(authMode==='signup'){
+   localStorage.setItem('mmd_demo_email',email);
+   error.textContent='حساب نمایشی ساخته شد؛ ورود نمایشی انجام شد.';
+ } else {
+   const known=localStorage.getItem('mmd_demo_email');
+   if(known && known!==email){error.textContent='این ایمیل با حساب نمایشی ثبت‌شده مطابقت ندارد. ثبت‌نام کن.';return}
+   localStorage.setItem('mmd_demo_email',email);
+ }
+ sessionStorage.setItem('mmd_demo_session',email);
+ setTimeout(()=>showChat(email),250);
+});
+document.getElementById('logoutBtn').onclick=()=>{
+ sessionStorage.removeItem('mmd_demo_session');
+ mainApp.style.display='none';authScreen.style.display='grid';
+ document.getElementById('authPassword').value='';setAuthMode('login');
+};
+const activeDemoSession=sessionStorage.getItem('mmd_demo_session');
+if(activeDemoSession)showChat(activeDemoSession);
+
+const $=s=>document.querySelector(s), messages=$('#messages'), input=$('#prompt');
+let endpoint=localStorage.getItem('mmd_endpoint')||'';
+function addMessage(text,who='assistant',extra=''){const row=document.createElement('div');row.className='message '+(who==='user'?'user':'');const av=document.createElement('div');av.className='avatar';av.textContent=who==='user'?'ش':'N';const b=document.createElement('div');b.className='bubble';b.textContent=text;if(extra)b.innerHTML+='';row.append(av,b);messages.append(row);row.scrollIntoView({behavior:'smooth',block:'end'});return b}
+function welcomeOff(){$('#welcome').style.display='none'}
+async function send(){const text=input.value.trim();if(!text)return;welcomeOff();addMessage(text,'user');input.value='';input.style.height='54px';const bubble=addMessage('در حال فکر کردن...');if(!endpoint){bubble.textContent='برای اینکه MMD واقعاً مثل یک دستیار هوشمند پاسخ بدهد، هنوز سرور هوش مصنوعی وصل نشده است. از دکمه «اتصال هوش مصنوعی» آدرس سرورت را ثبت کن. ظاهر و رابط آماده است؛ اتصال واقعی به یک بک‌اند امن و سرویس مدل هوش مصنوعی نیاز دارد.';return}
+try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:[]})});if(!r.ok)throw Error('پاسخ سرور: '+r.status);const data=await r.json();bubble.textContent=data.reply||data.message||'پاسخی از سرور دریافت نشد.'}catch(e){bubble.textContent='اتصال انجام نشد. آدرس سرور و تنظیمات بک‌اند را بررسی کن. ('+e.message+')'}}
+$('#sendBtn').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,180)+'px'});
+document.querySelectorAll('.suggestion').forEach(b=>b.onclick=()=>{input.value=b.dataset.prompt;send()});
+$('#newChat').onclick=()=>{messages.innerHTML='';$('#welcome').style.display='block';input.value=''};
+$('#apiBtn').onclick=()=>{$('#modalTitle').textContent='اتصال هوش مصنوعی';$('#modalText').textContent='آدرس API سرور امن خودت را وارد کن. سرور باید درخواست POST با JSON شامل message دریافت کند و پاسخ JSON با reply برگرداند. کلید محرمانه را هرگز در HTML قرار نده.';$('#endpoint').value=endpoint;$('#modalBack').style.display='grid'};
+$('#aboutBtn').onclick=()=>{$('#modalTitle').textContent='درباره MMD';$('#modalText').textContent='MMD یک دستیار هوشمند با رابط فارسی، راست‌چین و تم تیره است. این نسخه ظاهر و تعاملات پایه را دارد؛ پاسخ واقعی، تاریخچه ابری، آپلود فایل و تولید تصویر پس از اتصال بک‌اند اضافه می‌شوند.';$('#endpoint').style.display='none';$('#saveEndpoint').style.display='none';$('#modalBack').style.display='grid'};
+$('#closeModal').onclick=()=>{$('#modalBack').style.display='none';$('#endpoint').style.display='block';$('#saveEndpoint').style.display='inline-block'};
+$('#saveEndpoint').onclick=()=>{endpoint=$('#endpoint').value.trim();localStorage.setItem('mmd_endpoint',endpoint);$('#modalBack').style.display='none';$('#endpoint').style.display='block';$('#saveEndpoint').style.display='inline-block';addMessage(endpoint?'آدرس سرور ذخیره شد. حالا می‌توانی پیام بفرستی.':'آدرس سرور پاک شد.');};
+$('#imageBtn').onclick=()=>{welcomeOff();addMessage('می‌خواهم یک تصویر بسازم: '+(input.value.trim()||'لطفاً اول ایده تصویرم را بنویس.'));input.value='';addMessage('بخش ساخت تصویر در این نسخه فقط رابط نمایشی دارد. برای تولید واقعی تصویر باید سرویس تصویرساز از طریق بک‌اند امن متصل شود.')};
+$('#attachBtn').onclick=()=>addMessage('ابزارهای فایل و پیوست در نسخه بعدی قابل اتصال هستند.');
+</script>
+</body></html>
